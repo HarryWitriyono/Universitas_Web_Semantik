@@ -1,0 +1,82 @@
+@prefix sim: <http://localhost/simmahasiswa/ontology#> .
+
+<http://localhost/simmahasiswa/mahasiswa/2355201056>
+  a sim:Mahasiswa ;
+  sim:npm "2355201056" ;
+  sim:nama "AHMAT ANGGA ARDIANSYAH" ;
+  sim:statusMahasiswa "Aktif" ;
+  sim:terdaftarPada <http://localhost/simmahasiswa/prodi/1> .
+
+<http://localhost/simmahasiswa/prodi/1>
+  a sim:ProgramStudi ;
+  sim:kodeProgramStudi "TI" ;
+  sim:namaProgramStudi "Teknik Informatika" ;
+  sim:jenjang "S1" ;
+  sim:bagianDari <http://localhost/simmahasiswa/fakultas/1> .
+
+<http://localhost/simmahasiswa/fakultas/1>
+  a sim:Fakultas ;
+  sim:kodeFakultas "FT" ;
+  sim:namaFakultas "Fakultas Teknik" ;
+  sim:bagianDari <http://localhost/simmahasiswa/universitas/1> .
+
+<http://localhost/simmahasiswa/universitas/1>
+  a sim:Universitas ;
+  sim:kodeUniversitas "UMB" ;
+  sim:namaUniversitas "Universitas Muhammadiyah Bengkulu" .
+
+<http://localhost/simmahasiswa/mahasiswa/2355201061>
+  a sim:Mahasiswa ;
+  sim:npm "2355201061" ;
+  sim:nama "Aisyah Ramadhani" ;
+  sim:statusMahasiswa "Aktif" ;
+  sim:terdaftarPada <http://localhost/simmahasiswa/prodi/1> .
+
+<http://localhost/simmahasiswa/mahasiswa/2355201084>
+  a sim:Mahasiswa ;
+  sim:npm "2355201084" ;
+  sim:nama "ELVINA UTAMI" ;
+  sim:statusMahasiswa "Aktif" ;
+  sim:terdaftarPada <http://localhost/simmahasiswa/prodi/1> .
+
+<http://localhost/simmahasiswa/mahasiswa/2355201182>
+  a sim:Mahasiswa ;
+  sim:npm "2355201182" ;
+  sim:nama "Arszaizah Aqosimah Putri" ;
+  sim:statusMahasiswa "Aktif" ;
+  sim:terdaftarPada <http://localhost/simmahasiswa/prodi/1> .
+
+<http://localhost/simmahasiswa/mahasiswa/2357201001>
+  a sim:Mahasiswa ;
+  sim:npm "2357201001" ;
+  sim:nama "AVDELA ELIA AZIZ" ;
+  sim:statusMahasiswa "Aktif" ;
+  sim:terdaftarPada <http://localhost/simmahasiswa/prodi/2> .
+
+<http://localhost/simmahasiswa/prodi/2>
+  a sim:ProgramStudi ;
+  sim:kodeProgramStudi "SI" ;
+  sim:namaProgramStudi "Sistem Informasi" ;
+  sim:jenjang "S1" ;
+  sim:bagianDari <http://localhost/simmahasiswa/fakultas/1> .
+
+<http://localhost/simmahasiswa/mahasiswa/2374201003>
+  a sim:Mahasiswa ;
+  sim:npm "2374201003" ;
+  sim:nama "NABILA ZSAZSABILA" ;
+  sim:statusMahasiswa "Aktif" ;
+  sim:terdaftarPada <http://localhost/simmahasiswa/prodi/6> .
+
+<http://localhost/simmahasiswa/prodi/6>
+  a sim:ProgramStudi ;
+  sim:kodeProgramStudi "IH" ;
+  sim:namaProgramStudi "Ilmu Hukum" ;
+  sim:jenjang "S1" ;
+  sim:bagianDari <http://localhost/simmahasiswa/fakultas/6> .
+
+<http://localhost/simmahasiswa/fakultas/6>
+  a sim:Fakultas ;
+  sim:kodeFakultas "FH" ;
+  sim:namaFakultas "Fakultas Hukum" ;
+  sim:bagianDari <http://localhost/simmahasiswa/universitas/1> .
+
