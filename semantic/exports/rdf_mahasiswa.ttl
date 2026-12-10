@@ -1,9 +1,9 @@
 @prefix sim: <http://localhost/simmahasiswa/ontology#> .
 
-<http://localhost/simmahasiswa/mahasiswa/2355201056>
+<http://localhost/simmahasiswa/mahasiswa/2355201004>
   a sim:Mahasiswa ;
-  sim:npm "2355201056" ;
-  sim:nama "AHMAT ANGGA ARDIANSYAH" ;
+  sim:npm "2355201004" ;
+  sim:nama "ANDRE KURNIAWAN" ;
   sim:statusMahasiswa "Aktif" ;
   sim:terdaftarPada <http://localhost/simmahasiswa/prodi/1> .
 
@@ -25,6 +25,13 @@
   sim:kodeUniversitas "UMB" ;
   sim:namaUniversitas "Universitas Muhammadiyah Bengkulu" .
 
+<http://localhost/simmahasiswa/mahasiswa/2355201056>
+  a sim:Mahasiswa ;
+  sim:npm "2355201056" ;
+  sim:nama "AHMAT ANGGA ARDIANSYAH" ;
+  sim:statusMahasiswa "Aktif" ;
+  sim:terdaftarPada <http://localhost/simmahasiswa/prodi/1> .
+
 <http://localhost/simmahasiswa/mahasiswa/2355201061>
   a sim:Mahasiswa ;
   sim:npm "2355201061" ;
@@ -39,10 +46,24 @@
   sim:statusMahasiswa "Aktif" ;
   sim:terdaftarPada <http://localhost/simmahasiswa/prodi/1> .
 
+<http://localhost/simmahasiswa/mahasiswa/2355201131>
+  a sim:Mahasiswa ;
+  sim:npm "2355201131" ;
+  sim:nama "Afrizal Ikhwan" ;
+  sim:statusMahasiswa "Aktif" ;
+  sim:terdaftarPada <http://localhost/simmahasiswa/prodi/1> .
+
 <http://localhost/simmahasiswa/mahasiswa/2355201182>
   a sim:Mahasiswa ;
   sim:npm "2355201182" ;
   sim:nama "Arszaizah Aqosimah Putri" ;
+  sim:statusMahasiswa "Aktif" ;
+  sim:terdaftarPada <http://localhost/simmahasiswa/prodi/1> .
+
+<http://localhost/simmahasiswa/mahasiswa/2355201190>
+  a sim:Mahasiswa ;
+  sim:npm "2355201190" ;
+  sim:nama "DELIANA PUTRI MAHARANI" ;
   sim:statusMahasiswa "Aktif" ;
   sim:terdaftarPada <http://localhost/simmahasiswa/prodi/1> .
 
