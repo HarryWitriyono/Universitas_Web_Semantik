@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/auth_check.php';
 require_once __DIR__ . '/koneksi.php';
-
+require_once __DIR__ . '/semantic/semantic_sync_helper.php';
 wajib_role(['ADMIN', 'OPERATOR_PRODI']);
 
 $error = '';
@@ -401,6 +401,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_close($stmt_audit2);
 
             mysqli_commit($koneksi);
+			
+			// ==========================================
+// SEMANTIC RDF SYNCHRONIZATION
+// ==========================================
+
+$sync_result = semantic_sync_after_commit();
+
+if (!$sync_result['success']) {
+
+    $_SESSION['sync_warning'] =
+        'Data mahasiswa berhasil disimpan di MySQL, ' .
+        'tetapi sinkronisasi RDF gagal: ' .
+        $sync_result['message'];
+
+} else {
+
+    $_SESSION['sync_success'] =
+        'RDF berhasil diperbarui. Jumlah Triple: ' .
+        $sync_result['triple_count'];
+
+}
 
             /*
              * Jangan menyimpan password plaintext ke database.

@@ -133,18 +133,61 @@ if (!$result) {
         <?php endif; ?>
     </div>
 
-    <?php if (!empty($_SESSION['success'])): ?>
-        <div class="alert alert-success">
-            <?= htmlspecialchars($_SESSION['success'], ENT_QUOTES, 'UTF-8') ?>
-        </div>
-        <?php unset($_SESSION['success']); ?>
-    <?php endif; ?>
+    
+<?php if (!empty($_SESSION['success'])): ?>
+    <div class="alert alert-success">
+        <?= htmlspecialchars(
+            $_SESSION['success'],
+            ENT_QUOTES,
+            'UTF-8'
+        ) ?>
+    </div>
+    <?php unset($_SESSION['success']); ?>
+<?php endif; ?>
 
-    <?php if (!empty($_SESSION['error'])): ?>
+
+<?php if (!empty($_SESSION['error'])): ?>
+    <div class="alert alert-danger">
+        <?= htmlspecialchars(
+            $_SESSION['error'],
+            ENT_QUOTES,
+            'UTF-8'
+        ) ?>
+    </div>
+    <?php unset($_SESSION['error']); ?>
+<?php endif; ?>
+
+
+<?php if (!empty($_SESSION['sync_success'])): ?>
+    <div class="alert alert-success">
+        <?= htmlspecialchars(
+            $_SESSION['sync_success'],
+            ENT_QUOTES,
+            'UTF-8'
+        ) ?>
+    </div>
+    <?php unset($_SESSION['sync_success']); ?>
+<?php endif; ?>
+
+
+<?php if (!empty($_SESSION['sync_warning'])): ?>
+    <div class="alert alert-danger">
+        <?= htmlspecialchars(
+            $_SESSION['sync_warning'],
+            ENT_QUOTES,
+            'UTF-8'
+        ) ?>
+    </div>
+    <?php unset($_SESSION['sync_warning']); ?>
+<?php endif; ?>
+
+	
         <div class="alert alert-danger">
             <?= htmlspecialchars($_SESSION['error'], ENT_QUOTES, 'UTF-8') ?>
         </div>
         <?php unset($_SESSION['error']); ?>
+		
+		
     <?php endif; ?>
 
     <div class="dashboard-panel" style="margin-bottom:25px;">
