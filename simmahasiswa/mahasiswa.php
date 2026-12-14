@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . '/auth_check.php';
 require_once __DIR__ . '/koneksi.php';
@@ -40,6 +41,7 @@ if ($role === 'OPERATOR_PRODI') {
         $params[] = $id_program_studi;
         $types .= 'i';
     }
+
 } elseif ($role === 'DEKANAT') {
     $id_fakultas = (int)($_SESSION['id_fakultas'] ?? 0);
 
@@ -50,6 +52,7 @@ if ($role === 'OPERATOR_PRODI') {
         $params[] = $id_fakultas;
         $types .= 'i';
     }
+
 } elseif ($role === 'REKTORAT') {
     $id_universitas = (int)($_SESSION['id_universitas'] ?? 0);
 
@@ -104,6 +107,7 @@ if (!$result) {
         htmlspecialchars(mysqli_stmt_error($stmt), ENT_QUOTES, 'UTF-8'));
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -112,6 +116,7 @@ if (!$result) {
     <title>Mahasiswa - SIM Mahasiswa</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="app-body">
 
 <?php include __DIR__ . '/topbar.php'; ?>
@@ -133,70 +138,63 @@ if (!$result) {
         <?php endif; ?>
     </div>
 
-    
-<?php if (!empty($_SESSION['success'])): ?>
-    <div class="alert alert-success">
-        <?= htmlspecialchars(
-            $_SESSION['success'],
-            ENT_QUOTES,
-            'UTF-8'
-        ) ?>
-    </div>
-    <?php unset($_SESSION['success']); ?>
-<?php endif; ?>
+    <!-- NOTIFIKASI CRUD -->
 
+    <?php if (!empty($_SESSION['success'])): ?>
+        <div class="alert alert-success">
+            <?= htmlspecialchars($_SESSION['success'], ENT_QUOTES, 'UTF-8') ?>
+        </div>
+        <?php unset($_SESSION['success']); ?>
+    <?php endif; ?>
 
-<?php if (!empty($_SESSION['error'])): ?>
-    <div class="alert alert-danger">
-        <?= htmlspecialchars(
-            $_SESSION['error'],
-            ENT_QUOTES,
-            'UTF-8'
-        ) ?>
-    </div>
-    <?php unset($_SESSION['error']); ?>
-<?php endif; ?>
-
-
-<?php if (!empty($_SESSION['sync_success'])): ?>
-    <div class="alert alert-success">
-        <?= htmlspecialchars(
-            $_SESSION['sync_success'],
-            ENT_QUOTES,
-            'UTF-8'
-        ) ?>
-    </div>
-    <?php unset($_SESSION['sync_success']); ?>
-<?php endif; ?>
-
-
-<?php if (!empty($_SESSION['sync_warning'])): ?>
-    <div class="alert alert-danger">
-        <?= htmlspecialchars(
-            $_SESSION['sync_warning'],
-            ENT_QUOTES,
-            'UTF-8'
-        ) ?>
-    </div>
-    <?php unset($_SESSION['sync_warning']); ?>
-<?php endif; ?>
-
-	
+    <?php if (!empty($_SESSION['error'])): ?>
         <div class="alert alert-danger">
             <?= htmlspecialchars($_SESSION['error'], ENT_QUOTES, 'UTF-8') ?>
         </div>
         <?php unset($_SESSION['error']); ?>
-		
-		
     <?php endif; ?>
 
+
+    <!-- NOTIFIKASI WEB SEMANTIK -->
+
+    <?php if (!empty($_SESSION['sync_success'])): ?>
+        <div class="alert alert-success">
+            <strong>Sinkronisasi RDF Berhasil!</strong><br>
+            <?= htmlspecialchars(
+                $_SESSION['sync_success'],
+                ENT_QUOTES,
+                'UTF-8'
+            ) ?>
+        </div>
+        <?php unset($_SESSION['sync_success']); ?>
+    <?php endif; ?>
+
+    <?php if (!empty($_SESSION['sync_warning'])): ?>
+        <div class="alert alert-danger">
+            <strong>Perhatian: Sinkronisasi RDF Gagal!</strong><br>
+            <?= htmlspecialchars(
+                $_SESSION['sync_warning'],
+                ENT_QUOTES,
+                'UTF-8'
+            ) ?>
+        </div>
+        <?php unset($_SESSION['sync_warning']); ?>
+    <?php endif; ?>
+
+
+    <!-- FORM PENCARIAN DAN FILTER -->
+
     <div class="dashboard-panel" style="margin-bottom:25px;">
+
         <form method="get" style="padding:20px;">
+
             <div style="display:grid;grid-template-columns:2fr 1fr auto auto;gap:10px;align-items:end;">
+
                 <div>
                     <label style="display:block;font-weight:700;font-size:13px;margin-bottom:7px;">
                         Cari Mahasiswa
                     </label>
+
                     <input
                         type="text"
                         name="cari"
@@ -210,31 +208,50 @@ if (!$result) {
                     <label style="display:block;font-weight:700;font-size:13px;margin-bottom:7px;">
                         Status
                     </label>
+
                     <select
                         name="status"
                         style="width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid #d1d5db;border-radius:8px;font:inherit;background:#fff;"
                     >
                         <option value="">-- Semua Status --</option>
+
                         <?php foreach (['Aktif','Cuti','Lulus','Mengundurkan Diri','Drop Out','Tidak Aktif'] as $status_option): ?>
+
                             <option
                                 value="<?= htmlspecialchars($status_option, ENT_QUOTES, 'UTF-8') ?>"
                                 <?= $status === $status_option ? 'selected' : '' ?>
                             >
                                 <?= htmlspecialchars($status_option, ENT_QUOTES, 'UTF-8') ?>
                             </option>
+
                         <?php endforeach; ?>
+
                     </select>
                 </div>
 
-                <button type="submit" class="btn btn-primary">Cari</button>
-                <a href="mahasiswa.php" class="btn btn-outline">Reset</a>
+                <button type="submit" class="btn btn-primary">
+                    Cari
+                </button>
+
+                <a href="mahasiswa.php" class="btn btn-outline">
+                    Reset
+                </a>
+
             </div>
+
         </form>
+
     </div>
 
+
+    <!-- TABEL DATA MAHASISWA -->
+
     <div class="dashboard-panel">
+
         <div class="table-responsive">
+
             <table class="data-table">
+
                 <thead>
                     <tr>
                         <th width="55">No.</th>
@@ -249,22 +266,34 @@ if (!$result) {
                 </thead>
 
                 <tbody>
+
                 <?php if (mysqli_num_rows($result) > 0): ?>
+
                     <?php $nomor = 1; ?>
 
                     <?php while ($data_mahasiswa = mysqli_fetch_assoc($result)): ?>
+
                         <tr>
+
                             <td><?= $nomor++ ?></td>
 
                             <td>
                                 <span class="badge">
-                                    <?= htmlspecialchars($data_mahasiswa['npm'], ENT_QUOTES, 'UTF-8') ?>
+                                    <?= htmlspecialchars(
+                                        $data_mahasiswa['npm'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>
                                 </span>
                             </td>
 
                             <td>
                                 <strong>
-                                    <?= htmlspecialchars($data_mahasiswa['nama_mahasiswa'], ENT_QUOTES, 'UTF-8') ?>
+                                    <?= htmlspecialchars(
+                                        $data_mahasiswa['nama_mahasiswa'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>
                                 </strong>
                             </td>
 
@@ -274,6 +303,7 @@ if (!$result) {
                                     ENT_QUOTES,
                                     'UTF-8'
                                 ) ?>
+
                                 <small style="display:block;color:#6b7280;">
                                     <?= htmlspecialchars(
                                         $data_mahasiswa['kode_program_studi'],
@@ -289,6 +319,7 @@ if (!$result) {
                                     ENT_QUOTES,
                                     'UTF-8'
                                 ) ?>
+
                                 <small style="display:block;color:#6b7280;">
                                     <?= htmlspecialchars(
                                         $data_mahasiswa['kode_fakultas'],
@@ -305,35 +336,49 @@ if (!$result) {
                             </td>
 
                             <td>
+
                                 <?php if ($data_mahasiswa['status_mahasiswa'] === 'Aktif'): ?>
+
                                     <span class="badge">
                                         Aktif
                                     </span>
+
                                 <?php else: ?>
+
                                     <?= htmlspecialchars(
                                         $data_mahasiswa['status_mahasiswa'],
                                         ENT_QUOTES,
                                         'UTF-8'
                                     ) ?>
+
                                 <?php endif; ?>
+
                             </td>
 
                             <td>
+
                                 <div class="action-group">
 
                                     <?php if (in_array($role, ['ADMIN', 'OPERATOR_PRODI'], true)): ?>
+
                                         <a
                                             href="mahasiswa_edit.php?id=<?= (int)$data_mahasiswa['id_mahasiswa'] ?>"
                                             class="btn btn-sm btn-outline"
-                                        >Edit</a>
+                                        >
+                                            Edit
+                                        </a>
+
                                     <?php endif; ?>
 
+
                                     <?php if ($role === 'ADMIN'): ?>
+
                                         <form
                                             action="mahasiswa_hapus.php"
                                             method="post"
                                             onsubmit="return confirm('Hapus mahasiswa ini?');"
                                         >
+
                                             <?= csrf_field() ?>
 
                                             <input
@@ -345,28 +390,43 @@ if (!$result) {
                                             <button
                                                 type="submit"
                                                 class="btn btn-sm btn-danger"
-                                            >Hapus</button>
+                                            >
+                                                Hapus
+                                            </button>
+
                                         </form>
+
                                     <?php endif; ?>
 
                                 </div>
+
                             </td>
+
                         </tr>
+
                     <?php endwhile; ?>
 
                 <?php else: ?>
+
                     <tr>
                         <td colspan="8" class="empty-state">
                             Belum ada data mahasiswa.
                         </td>
                     </tr>
+
                 <?php endif; ?>
+
                 </tbody>
+
             </table>
+
         </div>
+
     </div>
 
 </main>
+
 </body>
 </html>
+
 <?php mysqli_stmt_close($stmt); ?>
