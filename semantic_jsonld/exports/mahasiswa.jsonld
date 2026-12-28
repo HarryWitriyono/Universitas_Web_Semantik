@@ -1,0 +1,267 @@
+{
+    "@context": {
+        "sim": "http://localhost/simmahasiswa/ontology#",
+        "schema": "https://schema.org/"
+    },
+    "@graph": [
+        {
+            "@id": "http://localhost/simmahasiswa/universitas/1",
+            "@type": "sim:Universitas",
+            "sim:kodeUniversitas": "UMB",
+            "sim:namaUniversitas": "Universitas Muhammadiyah Bengkulu"
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/fakultas/1",
+            "@type": "sim:Fakultas",
+            "sim:kodeFakultas": "FT",
+            "sim:namaFakultas": "Fakultas Teknik",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/universitas/1"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/fakultas/2",
+            "@type": "sim:Fakultas",
+            "sim:kodeFakultas": "FKIP",
+            "sim:namaFakultas": "Fakultas Keguruan dan Ilmu Pendidikan",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/universitas/1"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/fakultas/4",
+            "@type": "sim:Fakultas",
+            "sim:kodeFakultas": "FPP",
+            "sim:namaFakultas": "Fakultas Pertanian dan Peternakan",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/universitas/1"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/fakultas/5",
+            "@type": "sim:Fakultas",
+            "sim:kodeFakultas": "FAI",
+            "sim:namaFakultas": "Fakultas Agama Islam",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/universitas/1"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/fakultas/6",
+            "@type": "sim:Fakultas",
+            "sim:kodeFakultas": "FH",
+            "sim:namaFakultas": "Fakultas Hukum",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/universitas/1"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/fakultas/7",
+            "@type": "sim:Fakultas",
+            "sim:kodeFakultas": "FEBI",
+            "sim:namaFakultas": "Fakultas Ekonomi dan Bisnis",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/universitas/1"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/fakultas/8",
+            "@type": "sim:Fakultas",
+            "sim:kodeFakultas": "FISIP",
+            "sim:namaFakultas": "Fakultas Ilmu Sosial dan Politik",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/universitas/1"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/fakultas/9",
+            "@type": "sim:Fakultas",
+            "sim:kodeFakultas": "FIKES",
+            "sim:namaFakultas": "Fakultas Ilmu Kesehatan",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/universitas/1"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/program-studi/1",
+            "@type": "sim:ProgramStudi",
+            "sim:kodeProgramStudi": "TI",
+            "sim:namaProgramStudi": "Teknik Informatika",
+            "sim:jenjang": "S1",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/fakultas/1"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/program-studi/2",
+            "@type": "sim:ProgramStudi",
+            "sim:kodeProgramStudi": "SI",
+            "sim:namaProgramStudi": "Sistem Informasi",
+            "sim:jenjang": "S1",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/fakultas/1"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/program-studi/3",
+            "@type": "sim:ProgramStudi",
+            "sim:kodeProgramStudi": "Arsi",
+            "sim:namaProgramStudi": "Arstitektur",
+            "sim:jenjang": "S1",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/fakultas/1"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/program-studi/4",
+            "@type": "sim:ProgramStudi",
+            "sim:kodeProgramStudi": "Agribis",
+            "sim:namaProgramStudi": "Agribisnis",
+            "sim:jenjang": "S1",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/fakultas/4"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/program-studi/6",
+            "@type": "sim:ProgramStudi",
+            "sim:kodeProgramStudi": "IH",
+            "sim:namaProgramStudi": "Ilmu Hukum",
+            "sim:jenjang": "S1",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/fakultas/6"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/program-studi/7",
+            "@type": "sim:ProgramStudi",
+            "sim:kodeProgramStudi": "S1Man",
+            "sim:namaProgramStudi": "Ekonomi Manajemen",
+            "sim:jenjang": "S1",
+            "sim:bagianDari": {
+                "@id": "http://localhost/simmahasiswa/fakultas/7"
+            }
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/mahasiswa/2355201004",
+            "@type": "sim:Mahasiswa",
+            "sim:npm": "2355201004",
+            "sim:nama": "ANDRE KURNIAWAN",
+            "sim:statusMahasiswa": "Aktif",
+            "sim:terdaftarPada": {
+                "@id": "http://localhost/simmahasiswa/program-studi/1"
+            },
+            "sim:jenisKelamin": "L"
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/mahasiswa/2355201056",
+            "@type": "sim:Mahasiswa",
+            "sim:npm": "2355201056",
+            "sim:nama": "AHMAT ANGGA ARDIANSYAH",
+            "sim:statusMahasiswa": "Aktif",
+            "sim:terdaftarPada": {
+                "@id": "http://localhost/simmahasiswa/program-studi/1"
+            },
+            "sim:jenisKelamin": "L"
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/mahasiswa/2355201061",
+            "@type": "sim:Mahasiswa",
+            "sim:npm": "2355201061",
+            "sim:nama": "Aisyah Ramadhani",
+            "sim:statusMahasiswa": "Aktif",
+            "sim:terdaftarPada": {
+                "@id": "http://localhost/simmahasiswa/program-studi/1"
+            },
+            "sim:jenisKelamin": "P"
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/mahasiswa/2355201084",
+            "@type": "sim:Mahasiswa",
+            "sim:npm": "2355201084",
+            "sim:nama": "ELVINA UTAMI",
+            "sim:statusMahasiswa": "Aktif",
+            "sim:terdaftarPada": {
+                "@id": "http://localhost/simmahasiswa/program-studi/1"
+            },
+            "sim:jenisKelamin": "P"
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/mahasiswa/2355201131",
+            "@type": "sim:Mahasiswa",
+            "sim:npm": "2355201131",
+            "sim:nama": "Afrizal Ikhwan",
+            "sim:statusMahasiswa": "Aktif",
+            "sim:terdaftarPada": {
+                "@id": "http://localhost/simmahasiswa/program-studi/4"
+            },
+            "sim:jenisKelamin": "L"
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/mahasiswa/2355201147",
+            "@type": "sim:Mahasiswa",
+            "sim:npm": "2355201147",
+            "sim:nama": "ANDRI KURNIAWAN",
+            "sim:statusMahasiswa": "Aktif",
+            "sim:terdaftarPada": {
+                "@id": "http://localhost/simmahasiswa/program-studi/1"
+            },
+            "sim:jenisKelamin": "L"
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/mahasiswa/2355201182",
+            "@type": "sim:Mahasiswa",
+            "sim:npm": "2355201182",
+            "sim:nama": "Arszaizah Aqosimah Putri",
+            "sim:statusMahasiswa": "Aktif",
+            "sim:terdaftarPada": {
+                "@id": "http://localhost/simmahasiswa/program-studi/1"
+            },
+            "sim:jenisKelamin": "P"
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/mahasiswa/2355201185",
+            "@type": "sim:Mahasiswa",
+            "sim:npm": "2355201185",
+            "sim:nama": "Azza Septiani",
+            "sim:statusMahasiswa": "Aktif",
+            "sim:terdaftarPada": {
+                "@id": "http://localhost/simmahasiswa/program-studi/1"
+            },
+            "sim:jenisKelamin": "P"
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/mahasiswa/2355201190",
+            "@type": "sim:Mahasiswa",
+            "sim:npm": "2355201190",
+            "sim:nama": "DELIANA PUTRI MAHARANI",
+            "sim:statusMahasiswa": "Aktif",
+            "sim:terdaftarPada": {
+                "@id": "http://localhost/simmahasiswa/program-studi/1"
+            },
+            "sim:jenisKelamin": "P"
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/mahasiswa/2357201001",
+            "@type": "sim:Mahasiswa",
+            "sim:npm": "2357201001",
+            "sim:nama": "AVDELA ELIA AZIZ",
+            "sim:statusMahasiswa": "Aktif",
+            "sim:terdaftarPada": {
+                "@id": "http://localhost/simmahasiswa/program-studi/2"
+            },
+            "sim:jenisKelamin": "P"
+        },
+        {
+            "@id": "http://localhost/simmahasiswa/mahasiswa/2374201003",
+            "@type": "sim:Mahasiswa",
+            "sim:npm": "2374201003",
+            "sim:nama": "NABILA ZSAZSABILA",
+            "sim:statusMahasiswa": "Aktif",
+            "sim:terdaftarPada": {
+                "@id": "http://localhost/simmahasiswa/program-studi/6"
+            },
+            "sim:jenisKelamin": "P"
+        }
+    ]
+}
