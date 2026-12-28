@@ -1,3 +1,4 @@
+
 <?php
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
@@ -59,9 +60,26 @@ $role = $_SESSION['kode_role'] ?? '';
 
         <div class="sidebar-title">WEB SEMANTIK</div>
 
+        <!-- PENDEKATAN JSON-LD -->
+        <a href="semantic_jsonld/jsonld_viewer.php"
+           class="sidebar-link" target="_blank">
+            <span>📄</span> JSON-LD Viewer
+        </a>
+
+        <a href="semantic_jsonld/jsonld_search.php"
+           class="sidebar-link" target="_blank">
+            <span>🔎</span> JSON-LD Semantic Search
+        </a>
+
+        <!-- PENDEKATAN RDF + FUSEKI -->
         <a href="semantic/semantic_search.php"
            class="sidebar-link" target="_blank">
-            <span>🔎</span> Semantic Search
+            <span>🔍</span> RDF Semantic Search
+        </a>
+
+        <a href="semantic/semantic_graph.php"
+           class="sidebar-link" target="_blank">
+            <span>🕸️</span> RDF Semantic Graph
         </a>
 
     <?php endif; ?>
